@@ -1,0 +1,11 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Install Guide (English)
+    url: https://github.com/WillCoder/porsche-pcm-next/blob/main/docs/install-guide.md
+    about: Step-by-step installation, compatibility matrix, and D1 factory rollback instructions.
+  - name: 安装指南（简体中文）
+    url: https://github.com/WillCoder/porsche-pcm-next/blob/main/docs/install-guide.zh-CN.md
+    about: CHN400 4.76 支持说明、U 盘制作步骤、授权领取与原厂回退指南。
+  - name: EULA (Personal Non-Commercial Use)
+    url: https://github.com/WillCoder/porsche-pcm-next/blob/main/EULA.md
+    about: Terms covering prebuilt Nimo Core releases and VIN-bound license.pfr files.

@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PCM Next · VIN Hash &amp; License Portal</title>
+  <style>
+    :root {
+      --bg: #0c0d10;
+      --card: #151820;
+      --border: #262b36;
+      --text: #eef1f6;
+      --muted: #9aa3b2;
+      --accent: #d5192a;
+      --secondary: #222836;
+      --ok: #2ecc71;
+      --err: #ff6b6b;
+      --warn: #f5b942;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Noto Sans SC", sans-serif;
+      padding: 24px;
+    }
+    main {
+      width: 100%;
+      max-width: 560px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px;
+    }
+    h1 { margin: 0 0 8px; font-size: 20px; font-weight: 600; }
+    p.sub { margin: 0 0 18px; color: var(--muted); font-size: 13px; line-height: 1.55; }
+    .compat {
+      margin: 0 0 18px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: #10131a;
+      border: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    label { display: block; font-size: 13px; margin-bottom: 8px; color: var(--muted); }
+    input[type="text"] {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #0f1116;
+      color: var(--text);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 16px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    input[type="text"]:focus { outline: none; border-color: var(--accent); }
+    .meta {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: #0f1116;
+      border: 1px solid var(--border);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.5px;
+      color: var(--muted);
+      word-break: break-all;
+      min-height: 40px;
+    }
+    .actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 16px;
+    }
+    button, a.btn {
+      display: block;
+      width: 100%;
+      text-align: center;
+      text-decoration: none;
+      padding: 12px 16px;
+      border: 0;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button.secondary {
+      background: var(--secondary);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    button:disabled, a.btn.disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      pointer-events: none;
+    }
+    .status { margin-top: 12px; font-size: 13px; min-height: 20px; }
+    .status.ok { color: var(--ok); }
+    .status.err { color: var(--err); }
+    .warn {
+      margin-top: 16px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(245, 185, 66, 0.35);
+      background: rgba(245, 185, 66, 0.08);
+      color: var(--warn);
+      font-size: 12px;
+      line-height: 1.5;
+    }
+    .note {
+      margin-top: 16px;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.55;
+      border-top: 1px solid var(--border);
+      padding-top: 14px;
+    }
+    .note a { color: #d6deeb; }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>PCM Next 授权哈希与领码 / VIN License Portal</h1>
+    <p class="sub">
+      输入 17 位保时捷 VIN（<code>WP0</code> / <code>WP1</code>）。浏览器仅在本地计算加盐 SHA-256 哈希，明文 VIN 绝不会离开您的设备。<br />
+      Enter your 17-character Porsche VIN (<code>WP0</code> / <code>WP1</code>). Only its salted SHA-256 hash is computed locally in your browser; your plaintext VIN never leaves your device.
+    </p>
+    <div class="compat">
+      <strong>v2.137.5</strong>: Porsche PCM 3.1 · <strong>CHN400 4.76</strong> · Standard/ASK &amp; BOSE ✅ · Burmester ❌
+    </div>
+    <form id="lic-form" autocomplete="off">
+      <label for="vin-input">VIN (17 chars, no I/O/Q)</label>
+      <input id="vin-input" type="text" maxlength="17" placeholder="WP0ZZZ99ZFS100001" spellcheck="false" />
+      <div id="hash-preview" class="meta">VIN Hash (SHA-256): —</div>
+      <div id="turnstile-slot" style="margin-top: 10px;"></div>
+      <div id="beta-actions" class="actions">
+        <button id="copy-btn" type="button" class="secondary" disabled>复制 VIN 哈希 / Copy VIN Hash</button>
+        <a id="github-req-btn" class="btn disabled" href="https://github.com/WillCoder/porsche-pcm-next/issues/new?template=beta-license-request.yml" target="_blank" rel="noopener noreferrer">
+          前往 GitHub 免费申领 Beta 授权 / Request Free Beta License on GitHub
+        </a>
+      </div>
+      <div id="direct-actions" class="actions" style="display: none;">
+        <button id="submit-btn" type="submit" disabled>生成并下载 license.pfr / Download license.pfr</button>
+      </div>
+    </form>
+    <div id="status" class="status" role="status"></div>
+    <div class="warn">
+      隐私提醒：<strong>切勿在公开 GitHub Issue 中粘贴明文 17 位 VIN！</strong>申领时仅需提交上方生成的 64 位十六进制 <code>vin_hash</code>。<br />
+      Privacy notice: <strong>NEVER post your plaintext 17-character VIN in public GitHub issues.</strong> Submit only the 64-char hex <code>vin_hash</code> shown above.
+    </div>
+    <p class="note">
+      拿到 224 字节 <code>license.pfr</code> 后，将其放在 FAT32 U 盘根目录（与 <code>copie_scr.sh</code> 同级）。详情请参阅
+      <a href="../docs/install-guide.zh-CN.md">安装指南</a> / <a href="../docs/install-guide.md">Install Guide</a> ·
+      <a href="../EULA.md">EULA</a>.
+    </p>
+  </main>
+  <script>globalThis.PCMNEXT_LICENSE_ENDPOINT = 'https://pcm-next-license.nimo-studio.workers.dev/api/license';</script>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

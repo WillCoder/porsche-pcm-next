@@ -1,0 +1,63 @@
+name: Beta License Request / 免费申领 Beta 授权
+description: Request a free VIN-hash-bound license.pfr for personal non-commercial use on PCM 3.1 CHN400 4.76 (ASK / BOSE).
+title: "[License] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        > **PRIVACY WARNING / 隐私提醒**
+        > **NEVER post your plaintext 17-character VIN publicly in this issue.**
+        > Compute your 64-char lowercase hex `vin_hash` locally using `portal/index.html` first (`SHA-256("PCMNEXT-VIN-V1:" || UPPER_17_VIN)`).
+        >
+        > **切勿在公开 Issue 中粘贴明文 17 位 VIN！**请先在本地打开 `portal/index.html` 生成 64 位小写十六进制 `vin_hash`，仅填写该哈希值。
+
+  - type: input
+    id: vin_hash
+    attributes:
+      label: VIN Hash (64 lowercase hex chars) / 64 位 VIN 哈希
+      description: Output of `SHA-256("PCMNEXT-VIN-V1:" || UPPER_17_VIN)` generated locally by `portal/index.html`.
+      placeholder: "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+    validations:
+      required: true
+
+  - type: input
+    id: vehicle
+    attributes:
+      label: Vehicle Model & Year / 车型与年份
+      placeholder: "e.g. 2015 911 (991.1) / Cayenne / Macan / Panamera"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: audio_system
+    attributes:
+      label: Audio System / 音响功放类型
+      description: Burmester is not supported in v2.137.5.
+      options:
+        - Standard / ASK
+        - BOSE
+    validations:
+      required: true
+
+  - type: dropdown
+    id: firmware_version
+    attributes:
+      label: PCM 3.1 System Version / 车机系统版本
+      description: Check INFO -> Option -> System Version on your vehicle.
+      options:
+        - CHN400 4.76
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: acknowledgements
+    attributes:
+      label: Acknowledgements / 确认项
+      options:
+        - label: I confirm `vin_hash` is a 64-char SHA-256 hash and NOT a plaintext VIN. / 确认填写的是 64 位哈希，不含明文 VIN。
+          required: true
+        - label: I have read and accept [EULA.md](https://github.com/WillCoder/porsche-pcm-next/blob/main/EULA.md) and [DISCLAIMER.md](https://github.com/WillCoder/porsche-pcm-next/blob/main/DISCLAIMER.md). / 已阅读并接受用户协议与免责声明。
+          required: true
+        - label: This license is strictly for personal, non-commercial use on my own vehicle. / 确认仅用于本人车辆个人非商业使用。
+          required: true

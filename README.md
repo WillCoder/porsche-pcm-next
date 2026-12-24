@@ -2,9 +2,21 @@
 
 **Open-source UI layer, SDK ABI v1, and standalone simulator for Porsche PCM 3.1 (800×480)**
 
-> **English** · [简体中文](README.zh-CN.md) · [Disclaimer](DISCLAIMER.md)
+> **English** · [简体中文](README.zh-CN.md) · [Install Guide](docs/install-guide.md) · [EULA](EULA.md) · [Disclaimer](DISCLAIMER.md)
 >
-> **Status**: Open UI layer, `nimo_sdk.h` ABI v1, and standalone desktop simulator are live in this repository. Closed-source **Nimo Core** target runtime and installation tooling are maintained separately and are **not** published in this repository.
+> **Status**: Open UI layer, `nimo_sdk.h` ABI v1, and standalone desktop simulator are live in this repository. Prebuilt **Nimo Core** target release **`v2.137.5`** (closed-source runtime + zero-OEM installer) is distributed separately via [GitHub Releases](https://github.com/WillCoder/porsche-pcm-next/releases) under [EULA.md](EULA.md).
+
+---
+
+## Public Beta Release (`v2.137.5`)
+
+- **Compatibility**: Porsche PCM 3.1 (800×480) · **China `CHN400 4.76`** · ✅ **Standard / ASK** & ✅ **BOSE** · ❌ **Burmester** and non-`CHN400 4.76` firmware are blocked read-only before any write.
+- **Highlights**: Updated 800×480 UI (Source / BT Audio / Radio / AUX / Phone / Settings), instrument cluster (Kombi MFD) track & compass display, boot splash & mute control, **zero-OEM on-device synthesis**, and dual-backup factory rollback (D1).
+- **Quick Install (3 steps)**:
+  1. Download `pcm-next-v2.137.5-usb.zip` & `SHA256SUMS.txt` from [GitHub Releases](https://github.com/WillCoder/porsche-pcm-next/releases) and verify SHA-256.
+  2. Open the self-service **[VIN License Portal](https://pcm-next-license.nimo-studio.workers.dev)** (computes your 64-char `vin_hash` locally in your browser; plaintext VIN never leaves your device) to download your free 224-byte `license.pfr` immediately. (Backup option: [portal/index.html](portal/index.html) + [Beta License Request](https://github.com/WillCoder/porsche-pcm-next/issues/new?template=beta-license-request.yml).)
+  3. Extract the zip to a **FAT32** USB root, place `license.pfr` alongside `copie_scr.sh`, and install while parked in **`P`** with stable power.
+- Full guide & troubleshooting: **[docs/install-guide.md](docs/install-guide.md)** · **[EULA.md](EULA.md)**
 
 ---
 
@@ -73,6 +85,9 @@ porsche-pcm-next/
 │   ├── bake_v3.sh               # Reproducible V3 font + icon baking recipe
 │   └── charsets/                # Frozen Traditional/CJK Pinyin lookup tables
 ├── docs/                        # English primary docs + .zh-CN.md translations
+├── portal/                      # Browser-local VIN-hash generator for free license.pfr requests
+├── .github/ISSUE_TEMPLATE/      # Beta license request & feedback templates
+├── EULA.md                      # Personal non-commercial EULA for prebuilt Nimo Core releases
 └── images/                      # Simulator screenshots
 ```
 
@@ -118,7 +133,7 @@ Prerequisites: a C compiler (`cc`) with `libm`, and Python 3 (for the browser co
 |---|---|---|
 | `sdk/` (`sdk/nimo_sdk.h`, `sdk/examples/`) | **MIT** ([sdk/LICENSE](sdk/LICENSE)) | Permissive license for third-party plugins, apps, and host adapters |
 | `ui/`, `sim/`, `tools/` | **PolyForm Noncommercial 1.0.0** ([LICENSE](LICENSE)) | Free for personal study, community sharing, and non-commercial use; **commercial use or resale is prohibited** |
-| **Nimo Core** host runtime & installer | Proprietary Free-for-Personal-Use EULA | Distributed separately as hardened binaries; stripping boot branding (`Powered by Nimo Studio`) or binary inspection/extraction is prohibited |
+| **Nimo Core** host runtime & installer | Proprietary Free-for-Personal-Use ([EULA.md](EULA.md)) | Distributed separately as hardened release archives; commercial use, stripping boot branding (`Powered by Nimo Studio`), or binary extraction is prohibited |
 | **Nimo Studio** / **PCM NEXT** marks | All Rights Reserved | Code access does not grant trademark or official-branding rights |
 
 ---

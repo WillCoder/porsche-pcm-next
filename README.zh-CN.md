@@ -2,9 +2,21 @@
 
 **面向保时捷 PCM 3.1（800×480）的开源应用层 UI、SDK ABI v1 与独立桌面模拟器**
 
-> [English](README.md) · **简体中文** · [免责声明](DISCLAIMER.md)
+> [English](README.md) · **简体中文** · [安装指南](docs/install-guide.zh-CN.md) · [用户协议 EULA](EULA.md) · [免责声明](DISCLAIMER.md)
 >
-> **当前状态**：本仓库公开应用层 UI 源码、`nimo_sdk.h` ABI v1 契约、字库烘焙工具以及独立桌面模拟器。闭源宿主运行时 **Nimo Core** 与安装链路单独维护，**不包含**在本公开仓库中。
+> **当前状态**：本仓库公开应用层 UI 源码、`nimo_sdk.h` ABI v1 契约、字库烘焙工具以及独立桌面模拟器。预构建 **Nimo Core** 车机发行版 **`v2.137.5`**（闭源运行时 + 零原厂固件安装器）通过 [GitHub Releases](https://github.com/WillCoder/porsche-pcm-next/releases) 另行免费提供，适用 [EULA.md](EULA.md)。
+
+---
+
+## 公开测试版（`v2.137.5`）
+
+- **支持范围**：Porsche PCM 3.1（800×480）· **中规 `CHN400 4.76`** · ✅ **标准音响 / ASK** 与 ✅ **BOSE** · ❌ **Burmester（柏林之声）** 及非 `CHN400 4.76` 固件写前只读拦截。
+- **核心特性**：全新 800×480 UI（音源 / 蓝牙 / 收音机 / AUX / 电话 / 设置）、仪表副屏（Kombi MFD）曲目与指南针显示、开机画面与静音控制、**零原厂镜像本地合成**、双备份原厂回退（D1）。
+- **三步安装**：
+  1. 前往 [GitHub Releases](https://github.com/WillCoder/porsche-pcm-next/releases) 下载 `pcm-next-v2.137.5-usb.zip` 与 `SHA256SUMS.txt` 并核对 SHA-256。
+  2. 打开在线自助领码页 **[VIN License Portal](https://pcm-next-license.nimo-studio.workers.dev)**（浏览器本地计算 64 位 `vin_hash`，明文 VIN 绝不离开设备）免费一键下载 224 字节 `license.pfr`。（备用通道：[portal/index.html](portal/index.html) + [Beta 授权申领模板](https://github.com/WillCoder/porsche-pcm-next/issues/new?template=beta-license-request.yml)。）
+  3. 解压全部内容至 **FAT32** U 盘根目录，将 `license.pfr` 放在 `copie_scr.sh` 同级，挂 **`P` 挡**保持供电完成安装。
+- 完整指南与排障：**[docs/install-guide.zh-CN.md](docs/install-guide.zh-CN.md)** · **[EULA.md](EULA.md)**
 
 ---
 
@@ -73,6 +85,9 @@ porsche-pcm-next/
 │   ├── bake_v3.sh               # V3 字体与图标一键烘焙配方
 │   └── charsets/                # 繁简对照与多音字拼音冻结表
 ├── docs/                        # 英文主文档及对应 .zh-CN.md 译本
+├── portal/                      # 浏览器本地 VIN 哈希生成页（免费领码入口）
+├── .github/ISSUE_TEMPLATE/      # Beta 授权申领与问题反馈模板
+├── EULA.md                      # 预构建 Nimo Core 发行包个人非商业 EULA
 └── images/                      # 模拟器截图
 ```
 
@@ -118,7 +133,7 @@ porsche-pcm-next/
 |---|---|---|
 | `sdk/`（`sdk/nimo_sdk.h`、`sdk/examples/`） | **MIT**（[sdk/LICENSE](sdk/LICENSE)） | 宽松许可，鼓励第三方编写插件、自定义页面与适配层 |
 | `ui/`、`sim/`、`tools/` | **PolyForm Noncommercial 1.0.0**（[LICENSE](LICENSE)） | 允许个人学习、社区二开与免费非商业分享；**严禁用于任何商业售卖或搭售** |
-| **Nimo Core** 宿主运行时与安装链路 | 专有免费个人使用许可（EULA） | 仅以加固后的发行产物形式另行提供，禁止商业分发、禁止剥离开机品牌标识（`Powered by Nimo Studio`）或进行二进制拆解 |
+| **Nimo Core** 宿主运行时与安装链路 | 专有免费个人使用许可（[EULA.md](EULA.md)） | 仅以加固后的发行产物形式另行提供，禁止商业分发、禁止剥离开机品牌标识（`Powered by Nimo Studio`）或进行二进制提取 |
 | **Nimo Studio** / **PCM NEXT** 标识 | **All Rights Reserved** | 代码开放不授予官方商标或品牌授权 |
 
 ---

@@ -1,0 +1,65 @@
+name: Beta Feedback / 测试反馈与兼容报告
+description: Report an issue, synthesis timing, or real-vehicle behavior on PCM Next v2.137.5.
+title: "[Beta] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please do **not** attach your plaintext VIN, license file, phone numbers, or personal contact lists.
+        请勿附带明文 VIN、授权文件、电话号码或个人通讯录信息。
+
+  - type: input
+    id: version
+    attributes:
+      label: Release Version / 发行版本
+      placeholder: "v2.137.5"
+    validations:
+      required: true
+
+  - type: input
+    id: vehicle
+    attributes:
+      label: Vehicle Model & Year / 车型与年份
+      placeholder: "e.g. 2014 911 (991.1) / Boxster (981) / Cayenne"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: audio_system
+    attributes:
+      label: Audio System / 音响功放类型
+      options:
+        - Standard / ASK
+        - BOSE
+        - Burmester (blocked report)
+        - Unknown
+    validations:
+      required: true
+
+  - type: input
+    id: firmware
+    attributes:
+      label: System Version (INFO -> Option -> System Version) / 系统版本
+      placeholder: "CHN400 4.76"
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened & steps to reproduce / 现象描述与复现步骤
+      placeholder: "Describe install step, on-screen message, audio/call/cluster behavior, and approximate synthesis time if applicable."
+    validations:
+      required: true
+
+  - type: dropdown
+    id: safety_check
+    attributes:
+      label: Safety functions (RVC/PDC, volume/mute, call accept/hangup) / 安全功能是否正常
+      options:
+        - All normal / 全部正常
+        - Not tested yet / 暂未测试
+        - Issue observed (explain above) / 存在异常（已在上方说明）
+    validations:
+      required: true
