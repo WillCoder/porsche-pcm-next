@@ -2,6 +2,14 @@
 
 > **English** · [简体中文](install-guide.zh-CN.md) · [EULA](../EULA.md) · [Disclaimer](../DISCLAIMER.md)
 
+> [!CAUTION]
+> **Read Before Installing — Flashing & Beta Risk Warning**
+>
+> 1. **Internal flash write / brick risk**: Installing writes to your PCM 3.1 unit's internal flash memory. Power loss, battery voltage drop, shifting into reverse (`R`), unplugging the USB drive, or an unexpected hardware/storage fault mid-write can render the head unit **unbootable** and require professional recovery or hardware replacement.
+> 2. **Public beta status**: Core preflight checks, VIN license verification, codec self-test, ASK/BOSE car-mode boot, and factory rollback (D1) readiness passed SH-4 bench verification, but on-vehicle synthesis timing on unmodified stock `CHN400 4.76` backups and broad ASK/BOSE road validation are still in progress. **Do not install if you cannot accept beta risk.**
+> 3. **Mandatory precautions**: Park in **`P`** with stable power (a 12V battery maintainer is strongly recommended, or idling safely outdoors). Never turn ignition off, cut accessory power, engage **`R`**, or unplug the USB drive during installation or rollback. **Never test while driving.**
+> 4. **Warranty & sole responsibility**: Modifying head-unit software may affect factory/extended warranty or dealer service. Provided strictly **"AS IS"** under [EULA.md](../EULA.md) and [DISCLAIMER.md](../DISCLAIMER.md) — **all risk and responsibility rest solely with you.** Keep the USB drive holding your pre-install backup in a safe place for D1 factory rollback.
+
 ## 1. Compatibility Matrix (`v2.137.5`)
 
 Check your head-unit version before starting: **`INFO` → `Option` → `System Version`**.

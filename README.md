@@ -10,6 +10,9 @@
 
 ## Public Beta Release (`v2.137.5`)
 
+> [!WARNING]
+> **Flashing & Beta Risk**: Installing writes to PCM 3.1 internal flash memory. Power loss, voltage drop, engaging `R`, or unplugging the USB drive mid-write can render the unit unbootable (brick risk). This public beta has passed SH-4 bench testing while broad on-vehicle `CHN400 4.76` validation is still ongoing — install only while parked in **`P`** with stable power (12V maintainer recommended), keep the backup USB drive safe, and never test while driving. Provided **"AS IS"** at your own risk; see [DISCLAIMER.md](DISCLAIMER.md) and [EULA.md](EULA.md).
+
 - **Compatibility**: Porsche PCM 3.1 (800×480) · **China `CHN400 4.76`** · ✅ **Standard / ASK** & ✅ **BOSE** · ❌ **Burmester** and non-`CHN400 4.76` firmware are blocked read-only before any write.
 - **Highlights**: Updated 800×480 UI (Source / BT Audio / Radio / AUX / Phone / Settings), instrument cluster (Kombi MFD) track & compass display, boot splash & mute control, **zero-OEM on-device synthesis**, and dual-backup factory rollback (D1).
 - **Quick Install (3 steps)**:
