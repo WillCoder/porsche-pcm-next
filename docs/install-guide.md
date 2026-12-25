@@ -6,7 +6,7 @@
 > **Read Before Installing — Flashing & Beta Risk Warning**
 >
 > 1. **Internal flash write / brick risk**: Installing writes to your PCM 3.1 unit's internal flash memory. Power loss, battery voltage drop, shifting into reverse (`R`), unplugging the USB drive, or an unexpected hardware/storage fault mid-write can render the head unit **unbootable** and require professional recovery or hardware replacement.
-> 2. **Public beta status**: Core preflight checks, VIN license verification, codec self-test, ASK/BOSE car-mode boot, and factory rollback (D1) readiness passed SH-4 bench verification, but on-vehicle synthesis timing on unmodified stock `CHN400 4.76` backups and broad ASK/BOSE road validation are still in progress. **Do not install if you cannot accept beta risk.**
+> 2. **Public beta status**: Preflight gating, VIN license verification, on-device stock `CHN400 4.76` synthesis (~83 s on 594 MHz SH-4 bench), ASK/BOSE car-mode cold boot, D1 rollback readiness, and initial BOSE on-vehicle road validation have passed, while broader multi-vehicle ASK/BOSE field validation is still ongoing. **Do not install if you cannot accept beta risk.**
 > 3. **Mandatory precautions**: Park in **`P`** with stable power (a 12V battery maintainer is strongly recommended, or idling safely outdoors). Never turn ignition off, cut accessory power, engage **`R`**, or unplug the USB drive during installation or rollback. **Never test while driving.**
 > 4. **Warranty & sole responsibility**: Modifying head-unit software may affect factory/extended warranty or dealer service. Provided strictly **"AS IS"** under [EULA.md](../EULA.md) and [DISCLAIMER.md](../DISCLAIMER.md) — **all risk and responsibility rest solely with you.** Keep the USB drive holding your pre-install backup in a safe place for D1 factory rollback.
 
@@ -23,7 +23,7 @@ Check your head-unit version before starting: **`INFO` → `Option` → `System 
 | Audio System | **Burmester** | ❌ Not supported (blocked read-only before any write) |
 | Other Regions / Versions | Non-`CHN400` or version ≠ `4.76` | ❌ Not supported (blocked read-only before any write) |
 
-> **Honest Beta Note**: Preflight checks, VIN license verification, zero-OEM codec self-test, hardened runtime boot under ASK & BOSE car modes, and factory rollback readiness have passed SH-4 hardware bench testing. `v2.137.5` is a public beta intended to validate on-vehicle synthesis timing and field behavior across unmodified stock `CHN400 4.76` ASK and BOSE vehicles.
+> **Honest Beta Note**: Preflight checks, VIN license verification, full 594 MHz SH-4 on-device stock `CHN400 4.76` synthesis (~83 s, 59 MB free RAM headroom), hardened runtime boot under ASK & BOSE car modes, factory rollback (D1) readiness, and initial BOSE on-vehicle road testing have passed. `v2.137.5` is a public beta intended to collect broader multi-vehicle validation across unmodified stock `CHN400 4.76` ASK and BOSE vehicles.
 
 ---
 
@@ -40,8 +40,8 @@ Check your head-unit version before starting: **`INFO` → `Option` → `System 
 ### Step 1 — Download & Verify the Release Archive
 
 Download from [GitHub Releases](https://github.com/WillCoder/porsche-pcm-next/releases):
-- `pcm-next-v2.137.5-usb.zip` (`20,651,358` bytes)
-- `SHA256SUMS.txt`
+- `pcm-next-v2.137.5-usb.zip` (`25,163,290` bytes)
+- `SHA256SUMS.txt` (`4,499` bytes)
 
 Verify the archive SHA-256 before copying to USB:
 
@@ -49,7 +49,7 @@ Verify the archive SHA-256 before copying to USB:
 # macOS / Linux
 shasum -a 256 pcm-next-v2.137.5-usb.zip
 # Expected:
-# d233a64fa957620f114f634732359af4b154670e9e10b357bd2172f3ee69a9cc
+# 98fb631bab2463903d9cebd566f23e1c53cb426aa56455a1a90748ba9ffd24de
 ```
 
 On Windows PowerShell:

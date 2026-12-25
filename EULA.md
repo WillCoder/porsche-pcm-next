@@ -1,7 +1,8 @@
 # Nimo Core & Installer End-User License Agreement (EULA) / 最终用户许可协议
 
-> **English** · [简体中文](#简体中文)
+> **English** · [简体中文](#user-content-zh-cn)
 
+<a id="en"></a>
 ## English
 
 This End-User License Agreement ("EULA") governs the closed-source **Nimo Core** target runtime, prebuilt **PCM Next** installer release packages distributed via GitHub Releases (e.g., `pcm-next-*-usb.zip`), and VIN-bound `license.pfr` license files provided by **Nimo Studio (WillCoder)**.
@@ -44,6 +45,7 @@ This license terminates automatically if you breach any restriction above. Nimo 
 
 ---
 
+<a id="zh-cn"></a>
 ## 简体中文
 
 本《最终用户许可协议》（以下简称“EULA”）适用于由 **Nimo Studio（WillCoder）** 通过 GitHub Releases 提供的闭源 **Nimo Core** 目标运行时、预构建 **PCM Next** 安装发行包（例如 `pcm-next-*-usb.zip`）以及绑定车辆 VIN 哈希的 `license.pfr` 授权文件。

@@ -1,7 +1,8 @@
 # Disclaimer / 免责声明
 
-> **English** · [简体中文](#简体中文)
+> **English** · [简体中文](#user-content-zh-cn)
 
+<a id="en"></a>
 ## English
 
 **This repository is provided for non-commercial personal study, UI/SDK development, and simulator experimentation only. Use entirely at your own risk.**
@@ -14,6 +15,7 @@
 
 ---
 
+<a id="zh-cn"></a>
 ## 简体中文
 
 **本仓库仅用于非商业性的个人学习、UI/SDK 应用层开发与桌面模拟器试验，使用者自行承担全部风险。**
