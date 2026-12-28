@@ -4,21 +4,24 @@
 
 > **English** · [简体中文](README.zh-CN.md) · [Install Guide](docs/install-guide.md) · [EULA](EULA.md) · [Disclaimer](DISCLAIMER.md)
 >
-> **Status**: Open UI layer, `nimo_sdk.h` ABI v1, and standalone desktop simulator are live in this repository. Prebuilt **Nimo Core** target release **`v2.137.5`** (closed-source runtime + zero-OEM installer) is distributed separately via [GitHub Releases](https://github.com/WillCoder/porsche-pcm-next/releases) under [EULA.md](EULA.md).
+> **Status**: Open UI layer, `nimo_sdk.h` ABI v1, and standalone desktop simulator are live in this repository. Prebuilt **Nimo Core** target release **`v2.137.6`** (closed-source runtime + zero-OEM installer + hot-update upgrade) is distributed separately via [GitHub Releases](https://github.com/WillCoder/porsche-pcm-next/releases) under [EULA.md](EULA.md).
 
 ---
 
-## Public Beta Release (`v2.137.5`)
+## Public Beta Release (`v2.137.6`)
 
 > [!WARNING]
-> **Flashing & Beta Risk**: Installing writes to PCM 3.1 internal flash memory. Power loss, voltage drop, engaging `R`, or unplugging the USB drive mid-write can render the unit unbootable (brick risk). This public beta has passed SH-4 bench testing while broad on-vehicle `CHN400 4.76` validation is still ongoing — install only while parked in **`P`** with stable power (12V maintainer recommended), keep the backup USB drive safe, and never test while driving. Provided **"AS IS"** at your own risk; see [DISCLAIMER.md](DISCLAIMER.md) and [EULA.md](EULA.md).
+> **Flashing & Beta Risk**: Fresh installation writes to PCM 3.1 internal flash memory. Power loss, voltage drop, engaging `R`, or unplugging the USB drive mid-write can render the unit unbootable (brick risk). This public beta has passed SH-4 bench and BOSE real-vehicle verification while broader multi-vehicle `CHN400 4.76` validation is ongoing — install only while parked in **`P`** with stable power (12V maintainer recommended), keep the backup USB drive safe, and never test while driving. Provided **"AS IS"** at your own risk; see [DISCLAIMER.md](DISCLAIMER.md) and [EULA.md](EULA.md).
 
 - **Compatibility**: Porsche PCM 3.1 (800×480) · **China `CHN400 4.76`** · ✅ **Standard / ASK** & ✅ **BOSE** · ❌ **Burmester** and non-`CHN400 4.76` firmware are blocked read-only before any write.
-- **Highlights**: Updated 800×480 UI (Source / BT Audio / Radio / AUX / Phone / Settings), instrument cluster (Kombi MFD) track & compass display, boot splash & mute control, **zero-OEM on-device synthesis**, and dual-backup factory rollback (D1).
-- **Quick Install (3 steps)**:
-  1. Download `pcm-next-v2.137.5-usb.zip` & `SHA256SUMS.txt` from [GitHub Releases](https://github.com/WillCoder/porsche-pcm-next/releases) and verify SHA-256.
+- **What's New in `v2.137.6`**: Restores full-screen NTSC reversing camera (RVC) framing and active viewport alignment (eliminating vertical compression and bottom-edge wraparound on rear-view camera vehicles), plus expanded release binary symbol/section stripping.
+- **Highlights**: Updated 800×480 UI (Source / BT Audio / Radio / AUX / Phone / Settings), instrument cluster (Kombi MFD) track & 5 Hz compass display, boot splash & mute control, **zero-OEM on-device synthesis**, and dual-backup factory rollback (D1).
+- **Fresh Install (Stock `CHN400 4.76`, 3 steps)**:
+  1. Download `pcm-next-v2.137.6-usb.zip` & `SHA256SUMS.txt` from [GitHub Releases](https://github.com/WillCoder/porsche-pcm-next/releases) and verify SHA-256.
   2. Open the self-service **[VIN License Portal](https://pcm-next-license.nimo-studio.workers.dev)** (computes your 64-char `vin_hash` locally in your browser; plaintext VIN never leaves your device) to download your free 224-byte `license.pfr` immediately. (Backup option: [portal/index.html](portal/index.html) + [Beta License Request](https://github.com/WillCoder/porsche-pcm-next/issues/new?template=beta-license-request.yml).)
   3. Extract the zip to a **FAT32** USB root, place `license.pfr` alongside `copie_scr.sh`, and install while parked in **`P`** with stable power.
+- **Upgrade from `v2.137.5` (Zero-Flash USB Hot-Update)**:
+  - Download `pcm-next-v2.137.6-hot-update.zip` (`428,803` bytes), extract `PCMFORGE_FIRMWARE/` to a **clean FAT32 USB root** (keep your D1 backup USB stored safely; no new `license.pfr` is needed), and plug it into your booted PCM Next unit while parked in **`P`**. The update completes in ~5–10 seconds with zero flash writes and restarts into `v2.137.6` automatically.
 - Full guide & troubleshooting: **[docs/install-guide.md](docs/install-guide.md)** · **[EULA.md](EULA.md)**
 
 ---
@@ -138,6 +141,8 @@ Prerequisites: a C compiler (`cc`) with `libm`, and Python 3 (for the browser co
 | `ui/`, `sim/`, `tools/` | **PolyForm Noncommercial 1.0.0** ([LICENSE](LICENSE)) | Free for personal study, community sharing, and non-commercial use; **commercial use or resale is prohibited** |
 | **Nimo Core** host runtime & installer | Proprietary Free-for-Personal-Use ([EULA.md](EULA.md)) | Distributed separately as hardened release archives; commercial use, stripping boot branding (`Powered by Nimo Studio`), or binary extraction is prohibited |
 | **Nimo Studio** / **PCM NEXT** marks | All Rights Reserved | Code access does not grant trademark or official-branding rights |
+
+> **Third-Party Trademarks & Non-Affiliation**: *Porsche*, *PCM*, *BOSE*, *Burmester*, and other vehicle or audio product names are trademarks or registered trademarks of their respective owners and are used solely to describe hardware compatibility. **PCM Next / Nimo Studio** is an independent enthusiast project and is **not** affiliated with, sponsored by, or endorsed by Dr. Ing. h.c. F. Porsche AG or Harman International.
 
 ---
 

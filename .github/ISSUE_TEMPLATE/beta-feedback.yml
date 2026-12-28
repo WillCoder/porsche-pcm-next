@@ -1,5 +1,5 @@
 name: Beta Feedback / 测试反馈与兼容报告
-description: Report an issue, synthesis timing, or real-vehicle behavior on PCM Next v2.137.5.
+description: Report an issue, synthesis timing, or real-vehicle behavior on PCM Next v2.137.6.
 title: "[Beta] "
 labels: ["bug"]
 body:
@@ -13,7 +13,7 @@ body:
     id: version
     attributes:
       label: Release Version / 发行版本
-      placeholder: "v2.137.5"
+      placeholder: "v2.137.6"
     validations:
       required: true
 

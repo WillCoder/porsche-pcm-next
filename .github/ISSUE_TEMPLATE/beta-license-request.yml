@@ -33,7 +33,7 @@ body:
     id: audio_system
     attributes:
       label: Audio System / 音响功放类型
-      description: Burmester is not supported in v2.137.5.
+      description: Burmester is not supported in v2.137.6.
       options:
         - Standard / ASK
         - BOSE

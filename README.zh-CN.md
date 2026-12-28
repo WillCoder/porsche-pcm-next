@@ -4,21 +4,24 @@
 
 > [English](README.md) · **简体中文** · [安装指南](docs/install-guide.zh-CN.md) · [用户协议 EULA](EULA.md) · [免责声明](DISCLAIMER.md)
 >
-> **当前状态**：本仓库公开应用层 UI 源码、`nimo_sdk.h` ABI v1 契约、字库烘焙工具以及独立桌面模拟器。预构建 **Nimo Core** 车机发行版 **`v2.137.5`**（闭源运行时 + 零原厂固件安装器）通过 [GitHub Releases](https://github.com/WillCoder/porsche-pcm-next/releases) 另行免费提供，适用 [EULA.md](EULA.md)。
+> **当前状态**：本仓库公开应用层 UI 源码、`nimo_sdk.h` ABI v1 契约、字库烘焙工具以及独立桌面模拟器。预构建 **Nimo Core** 车机发行版 **`v2.137.6`**（闭源运行时 + 零原厂固件安装器 + 免重刷热更升级包）通过 [GitHub Releases](https://github.com/WillCoder/porsche-pcm-next/releases) 另行免费提供，适用 [EULA.md](EULA.md)。
 
 ---
 
-## 公开测试版（`v2.137.5`）
+## 公开测试版（`v2.137.6`）
 
 > [!WARNING]
-> **刷写与测试版风险提示**：安装会改写 PCM 3.1 内部闪存（Flash），写入期间断电、电压骤降、挂 `R` 挡或拔盘存在**变砖风险**。本版本已完成 SH-4 台架真机验证，但原厂 `CHN400 4.76` 实车大范围道路验证仍在进行中——请仅在 **`P` 挡稳定供电**（建议外接电瓶稳压电源）下操作，妥善保存备份 U 盘，严禁行车途中测试。软件按“现状（AS IS）”提供，风险自负，详见 [DISCLAIMER.md](DISCLAIMER.md) 与 [EULA.md](EULA.md)。
+> **刷写与测试版风险提示**：首次全新安装会改写 PCM 3.1 内部闪存（Flash），写入期间断电、电压骤降、挂 `R` 挡或拔盘存在**变砖风险**。本版本已完成 SH-4 台架与 BOSE 实车验证，原厂 `CHN400 4.76` 多车样本公开验证仍在进行中——请仅在 **`P` 挡稳定供电**（建议外接电瓶稳压电源）下操作，妥善保存备份 U 盘，严禁行车途中测试。软件按“现状（AS IS）”提供，风险自负，详见 [DISCLAIMER.md](DISCLAIMER.md) 与 [EULA.md](EULA.md)。
 
 - **支持范围**：Porsche PCM 3.1（800×480）· **中规 `CHN400 4.76`** · ✅ **标准音响 / ASK** 与 ✅ **BOSE** · ❌ **Burmester（柏林之声）** 及非 `CHN400 4.76` 固件写前只读拦截。
-- **核心特性**：全新 800×480 UI（音源 / 蓝牙 / 收音机 / AUX / 电话 / 设置）、仪表副屏（Kombi MFD）曲目与指南针显示、开机画面与静音控制、**零原厂镜像本地合成**、双备份原厂回退（D1）。
-- **三步安装**：
-  1. 前往 [GitHub Releases](https://github.com/WillCoder/porsche-pcm-next/releases) 下载 `pcm-next-v2.137.5-usb.zip` 与 `SHA256SUMS.txt` 并核对 SHA-256。
+- **`v2.137.6` 更新重点**：修复倒车影像（RVC）NTSC 有效画幅与视口对齐（消除原厂后视摄像头画面纵向压缩与底部卷绕错位），并补齐发行组件符号表与节区加固剥离。
+- **核心特性**：全新 800×480 UI（音源 / 蓝牙 / 收音机 / AUX / 电话 / 设置）、仪表副屏（Kombi MFD）曲目与 5 Hz 指南针显示、开机画面与静音控制、**零原厂镜像本地合成**、双备份原厂回退（D1）。
+- **全新安装（原厂 `CHN400 4.76` 首次刷入，三步完成）**：
+  1. 前往 [GitHub Releases](https://github.com/WillCoder/porsche-pcm-next/releases) 下载 `pcm-next-v2.137.6-usb.zip` 与 `SHA256SUMS.txt` 并核对 SHA-256。
   2. 打开在线自助领码页 **[VIN License Portal](https://pcm-next-license.nimo-studio.workers.dev)**（浏览器本地计算 64 位 `vin_hash`，明文 VIN 绝不离开设备）免费一键下载 224 字节 `license.pfr`。（备用通道：[portal/index.html](portal/index.html) + [Beta 授权申领模板](https://github.com/WillCoder/porsche-pcm-next/issues/new?template=beta-license-request.yml)。）
   3. 解压全部内容至 **FAT32** U 盘根目录，将 `license.pfr` 放在 `copie_scr.sh` 同级，挂 **`P` 挡**保持供电完成安装。
+- **已装 `v2.137.5` 车主免重刷热更升级（零 Flash 擦写）**：
+  - 下载轻量热更包 `pcm-next-v2.137.6-hot-update.zip`（`428,803` 字节），将其中的 `PCMFORGE_FIRMWARE/` 解压至一支**干净的 FAT32 U 盘根目录**（原含安装前备份的 D1 备份 U 盘请继续妥善留存，无需重新下载 `license.pfr`），车辆挂 **`P` 挡**并在已进入 PCM Next 界面的状态下插入 U 盘，约 5–10 秒即可自动热更重启至 `v2.137.6`。
 - 完整指南与排障：**[docs/install-guide.zh-CN.md](docs/install-guide.zh-CN.md)** · **[EULA.md](EULA.md)**
 
 ---
@@ -138,6 +141,8 @@ porsche-pcm-next/
 | `ui/`、`sim/`、`tools/` | **PolyForm Noncommercial 1.0.0**（[LICENSE](LICENSE)） | 允许个人学习、社区二开与免费非商业分享；**严禁用于任何商业售卖或搭售** |
 | **Nimo Core** 宿主运行时与安装链路 | 专有免费个人使用许可（[EULA.md](EULA.md)） | 仅以加固后的发行产物形式另行提供，禁止商业分发、禁止剥离开机品牌标识（`Powered by Nimo Studio`）或进行二进制提取 |
 | **Nimo Studio** / **PCM NEXT** 标识 | **All Rights Reserved** | 代码开放不授予官方商标或品牌授权 |
+
+> **第三方商标与非官方关联声明**：文中提及的 *Porsche（保时捷）*、*PCM*、*BOSE*、*Burmester（柏林之声）* 等车型与音响名称均为其各自权利人的商标或注册商标，仅用于客观说明硬件兼容范围。**PCM Next / Nimo Studio** 系独立车主社区研发项目，与保时捷股份公司（Dr. Ing. h.c. F. Porsche AG）及哈曼国际（Harman International）不存在任何隶属、赞助或官方授权关系。
 
 ---
 

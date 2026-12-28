@@ -1,4 +1,4 @@
-# PCM Next `v2.137.5` 安装与回退指南
+# PCM Next `v2.137.6` 安装、热更升级与回退指南
 
 > [English](install-guide.md) · **简体中文** · [用户协议 EULA](../EULA.md) · [免责声明](../DISCLAIMER.md)
 
@@ -6,11 +6,11 @@
 > **安装前必读 — 刷写与 Beta 风险提示**
 >
 > 1. **写 Flash / 变砖风险**：安装过程会改写 PCM 3.1 车机内部闪存（Flash）。写入期间若发生**断电、电瓶电压骤降、挂入 `R` 挡、拔出 U 盘或突发硬件/存储故障**，可能导致车机**无法开机（变砖）**，并需专业恢复或更换硬件。
-> 2. **公开测试版状态**：写前预检门控、VIN 授权验签、594 MHz SH-4 台架原厂 `CHN400 4.76` 完整本地合成（约 83 秒）、ASK/BOSE 车机模式冷启、D1 回退就绪校验及首轮 BOSE 实车道路验证均已通过，但**多车样本的 ASK/BOSE 实车公开验证仍在进行中**。**若无法接受测试版风险，请暂勿安装。**
+> 2. **公开测试版状态**：写前预检门控、VIN 授权验签、594 MHz SH-4 台架原厂 `CHN400 4.76` 完整本地合成（约 83 秒）、ASK/BOSE 车机模式冷启、D1 回退就绪校验及 BOSE 实车路测与倒车影像（RVC）画幅验证均已通过，但**多车样本的 ASK/BOSE 实车公开验证仍在进行中**。**若无法接受测试版风险，请暂勿安装。**
 > 3. **强制操作要求**：全程须停稳挂 **`P` 挡**并保持**供电稳定**（强烈建议外接 12V 电瓶稳压充电机，或在室外安全怠速）；安装与回退过程中**严禁熄火断电、挂 `R` 挡或拔出 U 盘**，**严禁在行车途中测试**。
 > 4. **保修与责任自负**：修改车机软件可能影响原厂/延保质保或售后检测。本版本按“现状（AS IS）”提供，适用 [EULA.md](../EULA.md) 与 [DISCLAIMER.md](../DISCLAIMER.md)，**全部风险与后果由使用者自行承担**。请务必妥善保存内含安装前备份的 U 盘以便执行 D1 回退原厂。
 
-## 1. 支持矩阵（`v2.137.5`）
+## 1. 支持矩阵（`v2.137.6`）
 
 安装前请先在车机上核对版本：**`INFO` → `Option` → `System Version`（系统版本）**。
 
@@ -23,7 +23,7 @@
 | 功放配置 | **Burmester（柏林之声）** | ❌ 暂不支持（写前只读拦截） |
 | 其他区域 / 其他版本 | 非 `CHN400` 或版本 ≠ `4.76` | ❌ 暂不支持（写前只读拦截） |
 
-> **诚实测试说明**：写前预检门控、VIN 授权验签、594 MHz SH-4 原厂 `CHN400 4.76` 完整镜像本地合成（约 83 秒，峰值余量 59 MB RAM）、ASK 与 BOSE 车机模式下的加固运行时冷启、出厂回退（D1）就绪校验及首轮 BOSE 实车路测均已通过。`v2.137.5` 属于公开测试版，用于进一步收集更多未改动原厂 `CHN400 4.76` ASK/BOSE 实车的体验反馈。
+> **诚实测试说明**：写前预检门控、VIN 授权验签、594 MHz SH-4 原厂 `CHN400 4.76` 完整镜像本地合成（约 83 秒，峰值余量 59 MB RAM）、ASK 与 BOSE 车机模式下的加固运行时冷启、出厂回退（D1）就绪校验及 BOSE 实车路测与 NTSC 倒车影像（RVC）画幅对齐均已通过。`v2.137.6` 属于公开测试版，用于进一步收集更多未改动原厂 `CHN400 4.76` ASK/BOSE 实车的体验反馈。
 
 ---
 
@@ -35,27 +35,29 @@
 
 ---
 
-## 3. 分步安装说明
+## 3. 全新安装步骤（原厂 `CHN400 4.76` 首次刷入）
 
-### 第 1 步：下载并校验发行包
+> 若您的车机**已经安装并运行 PCM Next `v2.137.5`**，请直接跳至 **[第 4 节：已装 `v2.137.5` 免重刷 U 盘热更升级](#4-已装-v21375-免重刷-u-盘热更升级零-flash-擦写)**。
+
+### 第 1 步：下载并校验整装发行包
 
 前往 [GitHub Releases](https://github.com/WillCoder/porsche-pcm-next/releases) 下载：
-- `pcm-next-v2.137.5-usb.zip`（`25,163,290` 字节）
-- `SHA256SUMS.txt`（`4,499` 字节）
+- `pcm-next-v2.137.6-usb.zip`（`25,155,823` 字节）
+- `SHA256SUMS.txt`（`5,002` 字节）
 
 拷入 U 盘前请校验 SHA-256：
 
 ```bash
 # macOS / Linux
-shasum -a 256 pcm-next-v2.137.5-usb.zip
+shasum -a 256 pcm-next-v2.137.6-usb.zip
 # 期望值：
-# 98fb631bab2463903d9cebd566f23e1c53cb426aa56455a1a90748ba9ffd24de
+# d862bc7dd876771feadd51b7e3eb35a65b30a18b75be4a232e724d730e07e8e6
 ```
 
 Windows PowerShell：
 
 ```powershell
-Get-FileHash pcm-next-v2.137.5-usb.zip -Algorithm SHA256
+Get-FileHash pcm-next-v2.137.6-usb.zip -Algorithm SHA256
 ```
 
 ### 第 2 步：免费获取本车 `license.pfr`（224 字节）
@@ -70,7 +72,7 @@ Get-FileHash pcm-next-v2.137.5-usb.zip -Algorithm SHA256
 ### 第 3 步：制作 FAT32 U 盘
 
 1. 将 U 盘（建议 ≥ 4 GB）格式化为 **FAT32**。
-2. 将 `pcm-next-v2.137.5-usb.zip` 的**全部内容**解压到 **U 盘根目录**（确保 `copie_scr.sh` 直接位于根目录，不要多套一层文件夹）。
+2. 将 `pcm-next-v2.137.6-usb.zip` 的**全部内容**解压到 **U 盘根目录**（确保 `copie_scr.sh` 直接位于根目录，不要多套一层文件夹）。
 3. 将 `license.pfr`（224 字节）放到**同一 U 盘根目录**（与 `copie_scr.sh` 同级）。
 
 ```text
@@ -93,7 +95,31 @@ Get-FileHash pcm-next-v2.137.5-usb.zip -Algorithm SHA256
 
 ---
 
-## 4. 回退原厂（D1）
+## 4. 已装 `v2.137.5` 免重刷 U 盘热更升级（零 Flash 擦写）
+
+若车机**已安装 PCM Next `v2.137.5`**，无需重新刷写镜像，也无需重新下载 `license.pfr`：
+
+1. 前往 [GitHub Releases](https://github.com/WillCoder/porsche-pcm-next/releases) 下载 `pcm-next-v2.137.6-hot-update.zip`（`428,803` 字节）并核对 SHA-256：
+   ```bash
+   shasum -a 256 pcm-next-v2.137.6-hot-update.zip
+   # 期望值：
+   # 26a12e129cdd26ab18daf65bc675302e828cc33a674de1a40f270ca3da922099
+   ```
+2. 准备一支**干净的 FAT32 U 盘**（原含安装前备份的 D1 备份 U 盘请继续妥善保管，无需动用），将压缩包全部内容解压至 U 盘根目录：
+   ```text
+   <U盘根目录>/
+   ├── README.txt
+   ├── THIRD_PARTY_NOTICES.txt
+   └── PCMFORGE_FIRMWARE/
+       ├── studio
+       └── studio-update.pfr
+   ```
+3. 车辆停稳挂入 **`P` 挡**，待车机正常开机进入 PCM Next 界面后插入该 U 盘。
+4. 屏幕将弹出 USB 更新进度提示；车机自动核验 Ed25519 签名与首次安装时已持久化的本车 VIN 授权，**全程零内部 Flash 擦写**，约 5–10 秒完成后自动重启界面至 **`v2.137.6`**。
+
+---
+
+## 5. 回退原厂（D1）
 
 如需恢复原厂 `CHN400 4.76`：
 - 车辆静止挂 `P` 挡并保持供电，使用保留的同套安装器与车机/U 盘双备份进入 D1 回退流程。
@@ -101,7 +127,7 @@ Get-FileHash pcm-next-v2.137.5-usb.zip -Algorithm SHA256
 
 ---
 
-## 5. 写前只读拦截常见提示（未写入任何固件）
+## 6. 写前只读拦截常见提示（未写入任何固件）
 
 以下检查均发生在写入之前；触发阻断时不会修改任何固件区域（`FLASH_WRITTEN=0`）：
 
@@ -109,7 +135,7 @@ Get-FileHash pcm-next-v2.137.5-usb.zip -Algorithm SHA256
 |---|---|---|
 | `LICENSE_MISSING` | U 盘根目录未找到 `license.pfr` | 确认 `license.pfr` 与 `copie_scr.sh` 位于同一根目录 |
 | `LICENSE_INVALID` | 签名无效或 VIN 哈希不匹配 | 确认文件精确为 224 字节，并核对生成哈希时输入的 17 位 VIN |
-| `UNSUPPORTED_AMP` | 检测到 Burmester 或缺失/冲突的功放标识 | `v2.137.5` 仅支持纯 **标准/ASK** 与 **BOSE** |
+| `UNSUPPORTED_AMP` | 检测到 Burmester 或缺失/冲突的功放标识 | `v2.137.6` 仅支持纯 **标准/ASK** 与 **BOSE** |
 | `UNSUPPORTED_FIRMWARE` | 固件非未改动原厂 `CHN400 4.76` | 检查系统版本是否为 `CHN400 4.76` 且未刷过其他自定义镜像 |
 
 反馈问题请提交 [Beta Feedback Issue](https://github.com/WillCoder/porsche-pcm-next/issues/new?template=beta-feedback.yml)（请勿在公开内容中附带明文 VIN）。
