@@ -13,7 +13,7 @@
 > [!WARNING]
 > **Flashing & Beta Risk**: Fresh installation writes to PCM 3.1 internal flash memory. Power loss, voltage drop, engaging `R`, or unplugging the USB drive mid-write can render the unit unbootable (brick risk). This public beta has passed SH-4 bench and BOSE real-vehicle verification while broader multi-vehicle `CHN400 4.76` validation is ongoing — install only while parked in **`P`** with stable power (12V maintainer recommended), keep the backup USB drive safe, and never test while driving. Provided **"AS IS"** at your own risk; see [DISCLAIMER.md](DISCLAIMER.md) and [EULA.md](EULA.md).
 
-- **Compatibility**: Porsche PCM 3.1 (800×480) · **China `CHN400 4.76`** · ✅ **Standard / ASK** & ✅ **BOSE** · ❌ **Burmester** and non-`CHN400 4.76` firmware are blocked read-only before any write.
+- **Compatibility**: **2012–2016 911 (991.1) / Boxster (981) / Cayman (981)** · Porsche PCM 3.1 (800×480) · **China `CHN400 4.76` (`IFS_9X1`)** · ✅ **Standard / ASK** & ✅ **BOSE** · ❌ **Panamera 970, Cayenne 958, Macan, 997.2/987.2, Burmester**, and other regions/versions are currently not supported (blocked read-only before any write).
 - **What's New in `v2.137.6`**: Restores full-screen NTSC reversing camera (RVC) framing and active viewport alignment (eliminating vertical compression and bottom-edge wraparound on rear-view camera vehicles), plus expanded release binary symbol/section stripping.
 - **Highlights**: Updated 800×480 UI (Source / BT Audio / Radio / AUX / Phone / Settings), instrument cluster (Kombi MFD) track & 5 Hz compass display, boot splash & mute control, **zero-OEM on-device synthesis**, and dual-backup factory rollback (D1).
 - **Fresh Install (Stock `CHN400 4.76`, 3 steps)**:

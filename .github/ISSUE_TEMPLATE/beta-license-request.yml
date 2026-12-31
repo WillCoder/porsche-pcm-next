@@ -1,5 +1,5 @@
 name: Beta License Request / 免费申领 Beta 授权
-description: Request a free VIN-hash-bound license.pfr for personal non-commercial use on PCM 3.1 CHN400 4.76 (ASK / BOSE).
+description: Request a free VIN-hash-bound license.pfr for personal non-commercial use on 2012–2016 911 (991.1) / Boxster (981) / Cayman (981) PCM 3.1 CHN400 4.76 (IFS_9X1 · ASK / BOSE).
 title: "[License] "
 labels: ["enhancement"]
 body:
@@ -24,8 +24,8 @@ body:
   - type: input
     id: vehicle
     attributes:
-      label: Vehicle Model & Year / 车型与年份
-      placeholder: "e.g. 2015 911 (991.1) / Cayenne / Macan / Panamera"
+      label: Vehicle Model & Year / 车型与年份 (2012–2016 991.1 / 981 only)
+      placeholder: "e.g. 2015 911 (991.1) / 2014 Boxster (981) / 2015 Cayman (981)"
     validations:
       required: true
 

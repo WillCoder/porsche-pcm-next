@@ -16,10 +16,12 @@
 
 | 项目 | 要求 | 当前状态 |
 |---|---|---|
+| 适配车型 | **2012–2016 款 911 (991.1) / Boxster (981) / Cayman (981)**（`PCMS02` · `IFS_9X1` 分支） | ✅ 支持 |
 | 车机平台 | Porsche PCM 3.1（800×480） | ✅ 支持 |
-| 区域 / 固件版本 | **中规 `CHN400` 软件版本 `4.76`** | ✅ 支持（需精确匹配） |
+| 区域 / 固件版本 | **中规 `CHN400` 软件版本 `4.76`（`IFS_9X1`）** | ✅ 支持（需精确匹配） |
 | 功放配置 | **标准音响 / ASK** | ✅ 支持 |
 | 功放配置 | **BOSE** | ✅ 支持 |
+| 其他 `CHN400 4.76` 车型 | **Panamera 970（`IFS_G1_E2`）、Cayenne 958（`IFS_G1_E2`）、Macan（`IFS_MACAN`）、早期 997.2 / 987.2（`PCMS01`）** | ❌ 暂不支持（写前只读拦截） |
 | 功放配置 | **Burmester（柏林之声）** | ❌ 暂不支持（写前只读拦截） |
 | 其他区域 / 其他版本 | 非 `CHN400` 或版本 ≠ `4.76` | ❌ 暂不支持（写前只读拦截） |
 
@@ -136,6 +138,6 @@ Get-FileHash pcm-next-v2.137.6-usb.zip -Algorithm SHA256
 | `LICENSE_MISSING` | U 盘根目录未找到 `license.pfr` | 确认 `license.pfr` 与 `copie_scr.sh` 位于同一根目录 |
 | `LICENSE_INVALID` | 签名无效或 VIN 哈希不匹配 | 确认文件精确为 224 字节，并核对生成哈希时输入的 17 位 VIN |
 | `UNSUPPORTED_AMP` | 检测到 Burmester 或缺失/冲突的功放标识 | `v2.137.6` 仅支持纯 **标准/ASK** 与 **BOSE** |
-| `UNSUPPORTED_FIRMWARE` | 固件非未改动原厂 `CHN400 4.76` | 检查系统版本是否为 `CHN400 4.76` 且未刷过其他自定义镜像 |
+| `UNSUPPORTED_FIRMWARE` | 固件非未改动原厂 `CHN400 4.76`（`IFS_9X1` `MOPF_9x1`），或属于暂未开放的同版本分支（Panamera 970 / Cayenne 958 `IFS_G1_E2`、Macan `IFS_MACAN`、早期 997.2/987.2 `PCMS01`） | 确认车型为 **2012–2016 款 911 (991.1) / Boxster (981) / Cayman (981)** 且为未改动的原厂 `CHN400 4.76` |
 
 反馈问题请提交 [Beta Feedback Issue](https://github.com/WillCoder/porsche-pcm-next/issues/new?template=beta-feedback.yml)（请勿在公开内容中附带明文 VIN）。

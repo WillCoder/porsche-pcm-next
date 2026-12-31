@@ -21,7 +21,7 @@ body:
     id: vehicle
     attributes:
       label: Vehicle Model & Year / 车型与年份
-      placeholder: "e.g. 2014 911 (991.1) / Boxster (981) / Cayenne"
+      placeholder: "e.g. 2014 911 (991.1) / Boxster (981) / Cayman (981)"
     validations:
       required: true
 

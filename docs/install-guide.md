@@ -16,10 +16,12 @@ Check your head-unit version before starting: **`INFO` → `Option` → `System 
 
 | Item | Requirement | Status |
 |---|---|---|
+| Vehicle Models | **2012–2016 911 (991.1) / Boxster (981) / Cayman (981)** (`PCMS02` · `IFS_9X1` MOPF) | ✅ Supported |
 | Head Unit | Porsche PCM 3.1 (800×480) | ✅ Supported |
-| Region / Firmware | **China `CHN400` software version `4.76`** | ✅ Supported (exact match required) |
+| Region / Firmware | **China `CHN400` software version `4.76` (`IFS_9X1`)** | ✅ Supported (exact match required) |
 | Audio System | **Standard / ASK** | ✅ Supported |
 | Audio System | **BOSE** | ✅ Supported |
+| Other `CHN400 4.76` Models | **Panamera 970 (`IFS_G1_E2`), Cayenne 958 (`IFS_G1_E2`), Macan (`IFS_MACAN`), 997.2 / 987.2 (`PCMS01`)** | ❌ Not supported (blocked read-only before any write) |
 | Audio System | **Burmester** | ❌ Not supported (blocked read-only before any write) |
 | Other Regions / Versions | Non-`CHN400` or version ≠ `4.76` | ❌ Not supported (blocked read-only before any write) |
 
@@ -136,6 +138,6 @@ All preflight checks run **before** any firmware write. If any check blocks inst
 | `LICENSE_MISSING` | `license.pfr` not found in USB root | Ensure `license.pfr` is placed next to `copie_scr.sh` at USB root |
 | `LICENSE_INVALID` | Signature invalid or VIN hash mismatch | Confirm exact 224-byte file and verify your 17-character VIN when generating `vin_hash` |
 | `UNSUPPORTED_AMP` | Burmester or missing/conflicting amplifier marker | `v2.137.6` supports pure **Standard/ASK** and **BOSE** only |
-| `UNSUPPORTED_FIRMWARE` | Firmware does not match unmodified stock `CHN400 4.76` | Verify `INFO → Option → System Version` reports `CHN400 4.76` with no prior custom firmware image |
+| `UNSUPPORTED_FIRMWARE` | Firmware is not unmodified stock `CHN400 4.76` (`IFS_9X1` `MOPF_9x1`), or vehicle is an unsupported `CHN400 4.76` branch (Panamera 970 / Cayenne 958 `IFS_G1_E2`, Macan `IFS_MACAN`, or 997.2/987.2 `PCMS01`) | Confirm vehicle is **2012–2016 911 (991.1) / Boxster (981) / Cayman (981)** on unmodified stock `CHN400 4.76` |
 
 Need help or hit an issue? Open a [Beta Feedback Issue](https://github.com/WillCoder/porsche-pcm-next/issues/new?template=beta-feedback.yml) (remember: never post your plaintext VIN publicly).
